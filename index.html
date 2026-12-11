@@ -3,306 +3,331 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17110c">
-  <meta name="description" content="Kapi Katha Coffee — Every cup has a kahaani.">
-  <title>KAPI KATHA — Coffee with a Kahaani</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b08">
+  <title>KAPI KATHA — Coffee, Told Slowly</title>
+  <meta name="description" content="KAPI KATHA — A coffee experience told through flavour, craft and stories.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="header">
-  <a class="brand" href="#home" aria-label="Kapi Katha home">
-    <span class="brand-icon">☕</span>
-    <span>
-      <strong>KAPI KATHA</strong>
-      <small>COFFEE WITH A KAHAANI</small>
-    </span>
-  </a>
+  <div class="page-noise"></div>
 
-  <nav class="nav" id="nav">
-    <a href="#experience">Experience</a>
-    <a href="#flavours">Flavours</a>
-    <a href="#menu">Our Coffee</a>
-    <a href="#story">Our Story</a>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Kapi Katha home">
+      <span class="brand-icon">☕</span>
+      <span>KAPI KATHA</span>
+    </a>
 
-  <a class="header-link" href="#menu">Explore Menu <span>↗</span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-</header>
+    <nav class="main-nav">
+      <a href="#story">Our Story</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#menu">The Menu</a>
+    </nav>
 
-<main>
+    <a class="header-link" href="#menu">Explore Coffee <span>↗</span></a>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> A LITTLE PAUSE. A LOT OF COFFEE.</p>
+  <main>
 
-      <h1>Every cup has<br><em>a kahaani.</em></h1>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A LITTLE PAUSE. A LOT OF COFFEE.</p>
 
-      <p class="hero-description">
-        Some stories are told in words. Ours begin with a pour,
-        a little warmth and a whole lot of love.
-      </p>
+        <h1>
+          Every cup<br>
+          has a <em>story.</em>
+        </h1>
 
-      <div class="hero-actions">
-        <a class="button button-light" href="#experience">Discover the experience <span>↓</span></a>
-        <span class="hero-note">BREWED FOR YOUR MOMENT</span>
-      </div>
-    </div>
+        <p class="hero-description">
+          From the first aroma to the last sip, discover coffee
+          made for moments that deserve to slow down.
+        </p>
 
-    <div class="hero-visual">
-      <div class="hero-orbit orbit-one"></div>
-      <div class="hero-orbit orbit-two"></div>
-      <div class="hero-image-wrap">
-        <img src="assets/product_hot_coffee.png" alt="Kapi Katha hot coffee">
-      </div>
-      <div class="hero-side-label">THE ART OF A GOOD CUP · EST. WITH LOVE</div>
-      <div class="hero-tag">A CUP<br>FULL OF<br><em>STORIES.</em></div>
-    </div>
+        <a href="#story" class="text-link">Discover our world <span>↓</span></a>
 
-    <div class="hero-bottom">
-      <span>01 — THE BEGINNING</span>
-      <a href="#experience">SCROLL TO EXPLORE ↓</a>
-    </div>
-  </section>
-
-  <!-- SCROLL VIDEO ONE -->
-  <section class="scroll-scene" id="experience" data-scroll-scene>
-    <div class="scene-sticky">
-      <video class="scene-video" data-scrub muted playsinline preload="auto">
-        <source src="assets/coffee-pour.mp4" type="video/mp4">
-      </video>
-
-      <div class="scene-overlay"></div>
-
-      <div class="scene-heading scene-heading-left">
-        <p class="eyebrow light">02 / THE PERFECT POUR</p>
-        <h2>Good things<br>take <em>a little time.</em></h2>
-      </div>
-
-      <div class="scene-heading scene-heading-right">
-        <p class="eyebrow light">ESPRESSO. MILK. MAGIC.</p>
-        <h2>Watch the<br><em>magic unfold.</em></h2>
-      </div>
-
-      <div class="scene-bottom">
-        <span>SCROLL SLOWLY TO EXPERIENCE</span>
-        <span class="scene-line"></span>
-        <span data-clock>00:00</span>
-      </div>
-
-      <div class="scene-progress"><span data-progress></span></div>
-    </div>
-  </section>
-
-  <!-- INTRO TEXT -->
-  <section class="pause-section">
-    <p class="eyebrow"><span></span> MADE FOR YOUR MOMENT</p>
-    <h2>Some days need a kick.<br>Some days need a <em>hug.</em></h2>
-    <p>Whatever your kind of coffee day, there is a cup waiting for you.</p>
-  </section>
-
-  <!-- SCROLL VIDEO TWO -->
-  <section class="scroll-scene flavour-scene" id="flavours" data-scroll-scene>
-    <div class="scene-sticky">
-      <video class="scene-video" data-scrub muted playsinline preload="auto">
-        <source src="assets/coffee-flavours.mp4" type="video/mp4">
-      </video>
-
-      <div class="scene-overlay"></div>
-
-      <div class="scene-heading scene-heading-left">
-        <p class="eyebrow light">03 / FOUR LITTLE MOODS</p>
-        <h2>Find your<br><em>kind of coffee.</em></h2>
-      </div>
-
-      <div class="scene-heading scene-heading-right">
-        <p class="eyebrow light">A FLAVOUR FOR EVERY YOU</p>
-        <h2>One love.<br><em>Many stories.</em></h2>
-      </div>
-
-      <div class="scene-bottom">
-        <span>SCROLL TO EXPLORE</span>
-        <span class="scene-line"></span>
-        <span data-clock>00:00</span>
-      </div>
-
-      <div class="scene-progress"><span data-progress></span></div>
-    </div>
-  </section>
-
-  <!-- FLAVOURS -->
-  <section class="collection section-pad">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow"><span></span> THE FLAVOUR CLUB</p>
-        <h2>Pick your <em>pour.</em></h2>
-      </div>
-      <p>Four familiar favourites. Four different moods. Which one feels like you?</p>
-    </div>
-
-    <div class="flavour-grid">
-      <article class="flavour-card">
-        <div class="flavour-photo">
-          <img src="assets/flavour_vanilla.png" alt="Vanilla coffee" loading="lazy">
-          <span>01</span>
+        <div class="hero-note">
+          <span class="note-line"></span>
+          <span>CRAFTED WITH CHARACTER</span>
         </div>
-        <p class="card-label">SOFT · SMOOTH</p>
-        <h3>Vanilla</h3>
-        <p>A mellow, creamy little classic.</p>
-      </article>
-
-      <article class="flavour-card">
-        <div class="flavour-photo">
-          <img src="assets/flavour_caramel.png" alt="Caramel coffee" loading="lazy">
-          <span>02</span>
-        </div>
-        <p class="card-label">SWEET · GOLDEN</p>
-        <h3>Caramel</h3>
-        <p>A golden swirl of indulgence.</p>
-      </article>
-
-      <article class="flavour-card">
-        <div class="flavour-photo">
-          <img src="assets/flavour_mocha.png" alt="Mocha coffee" loading="lazy">
-          <span>03</span>
-        </div>
-        <p class="card-label">RICH · DEEP</p>
-        <h3>Mocha</h3>
-        <p>Where coffee meets chocolate.</p>
-      </article>
-
-      <article class="flavour-card">
-        <div class="flavour-photo">
-          <img src="assets/flavour_hazelnut.png" alt="Hazelnut coffee" loading="lazy">
-          <span>04</span>
-        </div>
-        <p class="card-label">NUTTY · WARM</p>
-        <h3>Hazelnut</h3>
-        <p>Toasty notes, cosy finish.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- MENU -->
-  <section class="menu-section section-pad" id="menu">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow"><span></span> THE KAPI KATHA MENU</p>
-        <h2>Meet your new <em>regular.</em></h2>
       </div>
-      <p>From slow mornings to late-night ideas, there is always a reason for coffee.</p>
-    </div>
 
-    <div class="menu-grid">
-      <article class="menu-card">
-        <div class="menu-photo">
-          <img src="assets/product_hot_coffee.png" alt="Hot coffee" loading="lazy">
+      <div class="hero-art" aria-label="A collection of coffee flavours">
+        <div class="hero-glow"></div>
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <img class="hero-small hero-vanilla" src="assets/flavour_vanilla.png" alt="Vanilla coffee flavour">
+        <img class="hero-small hero-caramel" src="assets/flavour_caramel.png" alt="Caramel coffee flavour">
+        <img class="hero-small hero-mocha" src="assets/flavour_mocha.png" alt="Mocha coffee flavour">
+        <img class="hero-small hero-hazelnut" src="assets/flavour_hazelnut.png" alt="Hazelnut coffee flavour">
+        <img class="hero-small hero-cappuccino" src="assets/flavour_cappuccino.png" alt="Cappuccino coffee flavour">
+
+        <div class="hero-main-wrap">
+          <img class="hero-main" src="assets/product_hot_coffee.png" alt="Kapi Katha hot coffee">
         </div>
-        <div class="menu-info">
-          <div>
-            <span>01 / CLASSIC COMFORT</span>
-            <h3>Hot Coffee</h3>
-            <p>Warm, bold and comforting.</p>
+
+        <div class="art-caption">
+          <span>01 / THE FIRST SIP</span>
+          <span>MADE TO BE SAVOURED</span>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPERIENCE</span>
+        <span class="scroll-arrow">↓</span>
+        <span>EST. FOR COFFEE LOVERS</span>
+      </div>
+    </section>
+
+
+    <!-- CINEMATIC SCROLL STORY -->
+    <section class="scroll-scene" id="story" data-scroll-scene>
+      <div class="scene-sticky">
+
+        <video
+          class="scene-video"
+          id="coffeeVideo"
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          aria-label="Cinematic coffee pouring video"
+        >
+          <source src="assets/coffee-pour.mp4" type="video/mp4">
+        </video>
+
+        <div class="scene-shade"></div>
+
+        <div class="scene-top">
+          <span>KAPI KATHA</span>
+          <span>THE ART OF SLOW COFFEE</span>
+        </div>
+
+        <div class="scene-copy scene-copy-one" data-scene-copy="one">
+          <p class="eyebrow">01 — THE BEGINNING</p>
+          <h2>It starts<br>with a <em>pour.</em></h2>
+          <p>A little warmth. A little wonder.<br>And a moment that belongs to you.</p>
+        </div>
+
+        <div class="scene-copy scene-copy-two" data-scene-copy="two">
+          <p class="eyebrow">02 — THE EXPERIENCE</p>
+          <h2>Let the<br>moments <em>blend.</em></h2>
+          <p>Rich notes, smooth textures<br>and flavours worth remembering.</p>
+        </div>
+
+        <div class="scene-progress">
+          <div class="progress-track">
+            <span id="sceneProgressBar"></span>
           </div>
-          <span class="menu-symbol">☕</span>
+          <span id="sceneProgressText">00%</span>
         </div>
-      </article>
 
-      <article class="menu-card">
-        <div class="menu-photo">
-          <img src="assets/flavour_cappuccino.png" alt="Cappuccino" loading="lazy">
+        <div class="scene-bottom">
+          <span>SCROLL TO UNFOLD THE STORY</span>
+          <span>02 / 04</span>
         </div>
-        <div class="menu-info">
-          <div>
-            <span>02 / FOAM & FEELING</span>
+      </div>
+    </section>
+
+
+    <!-- FLAVOURS -->
+    <section class="flavours-section" id="flavours">
+      <div class="section-heading">
+        <p class="eyebrow">A WORLD OF FLAVOUR</p>
+        <h2>Find your kind<br>of <em>comfort.</em></h2>
+        <p>Some like it bold. Some like it smooth.<br>There's a little something for every coffee soul.</p>
+      </div>
+
+      <div class="flavour-grid">
+
+        <article class="flavour-card">
+          <div class="flavour-image">
+            <img src="assets/flavour_vanilla.png" alt="Vanilla flavour">
+            <span class="flavour-number">01</span>
+          </div>
+          <div class="flavour-info">
+            <h3>Vanilla</h3>
+            <p>Soft, sweet and beautifully smooth.</p>
+          </div>
+        </article>
+
+        <article class="flavour-card">
+          <div class="flavour-image">
+            <img src="assets/flavour_caramel.png" alt="Caramel flavour">
+            <span class="flavour-number">02</span>
+          </div>
+          <div class="flavour-info">
+            <h3>Caramel</h3>
+            <p>A warm sweetness with a rich finish.</p>
+          </div>
+        </article>
+
+        <article class="flavour-card">
+          <div class="flavour-image">
+            <img src="assets/flavour_mocha.png" alt="Mocha flavour">
+            <span class="flavour-number">03</span>
+          </div>
+          <div class="flavour-info">
+            <h3>Mocha</h3>
+            <p>Where coffee meets chocolate.</p>
+          </div>
+        </article>
+
+        <article class="flavour-card">
+          <div class="flavour-image">
+            <img src="assets/flavour_hazelnut.png" alt="Hazelnut flavour">
+            <span class="flavour-number">04</span>
+          </div>
+          <div class="flavour-info">
+            <h3>Hazelnut</h3>
+            <p>Nutty notes with a gentle richness.</p>
+          </div>
+        </article>
+
+        <article class="flavour-card">
+          <div class="flavour-image">
+            <img src="assets/flavour_cappuccino.png" alt="Cappuccino flavour">
+            <span class="flavour-number">05</span>
+          </div>
+          <div class="flavour-info">
             <h3>Cappuccino</h3>
-            <p>Espresso under a soft cloud.</p>
+            <p>Classic comfort in every sip.</p>
           </div>
-          <span class="menu-symbol">☁</span>
-        </div>
-      </article>
+        </article>
 
-      <article class="menu-card">
-        <div class="menu-photo">
-          <img src="assets/product_espresso.png" alt="Espresso" loading="lazy">
+      </div>
+    </section>
+
+
+    <!-- SECOND CINEMATIC SECTION -->
+    <section class="scroll-scene second-scene" data-scroll-scene>
+      <div class="scene-sticky">
+
+        <video
+          class="scene-video"
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          aria-label="Coffee flavours blending video"
+        >
+          <source src="assets/coffee-flavours.mp4" type="video/mp4">
+        </video>
+
+        <div class="scene-shade"></div>
+
+        <div class="scene-top">
+          <span>KAPI KATHA</span>
+          <span>FLAVOUR IN EVERY FRAME</span>
         </div>
-        <div class="menu-info">
-          <div>
-            <span>03 / THE BOLD ONE</span>
-            <h3>Espresso</h3>
-            <p>Small cup. Big character.</p>
+
+        <div class="scene-copy scene-copy-one">
+          <p class="eyebrow">03 — THE LITTLE DETAILS</p>
+          <h2>More than<br>just a <em>coffee.</em></h2>
+          <p>Every flavour has its own personality.<br>Every cup, its own little story.</p>
+        </div>
+
+        <div class="scene-copy scene-copy-two">
+          <p class="eyebrow">04 — YOUR MOMENT</p>
+          <h2>Make it<br>your <em>ritual.</em></h2>
+          <p>Take a breath. Take a sip.<br>Let the rest of the world wait.</p>
+        </div>
+
+        <div class="scene-progress">
+          <div class="progress-track">
+            <span></span>
           </div>
-          <span class="menu-symbol">✦</span>
+          <span>SCROLL</span>
         </div>
-      </article>
-    </div>
 
-    <p class="menu-footnote">Product imagery is for this brand concept. Product details and prices can be added when the menu is finalised.</p>
-  </section>
+        <div class="scene-bottom">
+          <span>GOOD COFFEE. GOOD STORIES.</span>
+          <span>03 / 04</span>
+        </div>
+      </div>
+    </section>
 
-  <!-- STORY -->
-  <section class="story-section section-pad" id="story">
-    <div class="story-visual">
-      <div class="story-ring"></div>
-      <div class="story-cup">☕</div>
-      <span class="story-sticker">BREWED<br>WITH LOVE</span>
-      <span class="story-vertical">A CUP FULL OF KAHAANI</span>
-    </div>
 
-    <div class="story-copy">
-      <p class="eyebrow"><span></span> OUR LITTLE PHILOSOPHY</p>
-      <h2>Not just coffee.<br><em>A feeling.</em></h2>
-      <p>
-        We believe the best moments do not need a big plan.
-        Just a good cup, a familiar face, and a little time
-        to yourself. That is the spirit behind Kapi Katha.
-      </p>
-      <a class="text-link" href="#menu">Find your cup <span>↗</span></a>
-    </div>
-  </section>
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+      <div class="menu-heading">
+        <p class="eyebrow">THE KAPI KATHA COLLECTION</p>
+        <h2>Made for your<br><em>coffee moments.</em></h2>
+      </div>
 
-  <!-- FINAL CTA -->
-  <section class="closing-section">
-    <div class="closing-glow"></div>
-    <div class="closing-content">
-      <p class="eyebrow light">YOUR NEXT FAVOURITE CUP IS WAITING</p>
-      <h2>Make today a little<br>more <em>brew-tiful.</em></h2>
-      <a class="button button-light" href="#menu">Explore our coffee <span>↑</span></a>
-      <p class="closing-small">SLOW SIPS. GOOD STORIES. ALWAYS.</p>
-    </div>
-    <div class="closing-image">
-      <img src="assets/flavour_caramel.png" alt="Caramel coffee cup" loading="lazy">
-    </div>
-  </section>
+      <div class="menu-grid">
 
-</main>
+        <article class="menu-card">
+          <div class="menu-image">
+            <img src="assets/product_hot_coffee.png" alt="Hot coffee">
+          </div>
+          <div class="menu-card-info">
+            <div>
+              <span class="menu-tag">THE COMFORT CLASSIC</span>
+              <h3>Hot Coffee</h3>
+            </div>
+            <span class="menu-index">01</span>
+          </div>
+        </article>
 
-<footer class="footer">
-  <a class="footer-brand" href="#home">
-    <span>☕</span>
-    <strong>KAPI KATHA</strong>
-    <small>COFFEE WITH A KAHAANI</small>
-  </a>
+        <article class="menu-card">
+          <div class="menu-image">
+            <img src="assets/product_espresso.png" alt="Espresso coffee">
+          </div>
+          <div class="menu-card-info">
+            <div>
+              <span class="menu-tag">BOLD & BEAUTIFUL</span>
+              <h3>Espresso</h3>
+            </div>
+            <span class="menu-index">02</span>
+          </div>
+        </article>
 
-  <div class="footer-links">
-    <a href="#experience">Experience</a>
-    <a href="#flavours">Flavours</a>
-    <a href="#menu">Menu</a>
-    <a href="#story">Our Story</a>
-  </div>
+      </div>
 
-  <p class="footer-line">Made for slow sips and good stories.</p>
-  <small class="copyright">© <span id="year"></span> Kapi Katha Coffee. A brand concept.</small>
-</footer>
+      <p class="menu-note">A good cup is never just a drink. It's a feeling.</p>
+    </section>
 
-<script src="script.js"></script>
+
+    <!-- CLOSING -->
+    <section class="closing-section">
+      <div class="closing-art">
+        <div class="closing-glow"></div>
+
+        <img class="closing-small closing-mocha" src="assets/flavour_mocha.png" alt="Mocha coffee">
+        <img class="closing-small closing-caramel" src="assets/flavour_caramel.png" alt="Caramel coffee">
+        <img class="closing-small closing-cappuccino" src="assets/flavour_cappuccino.png" alt="Cappuccino coffee">
+        <img class="closing-main" src="assets/product_espresso.png" alt="Kapi Katha espresso">
+      </div>
+
+      <div class="closing-copy">
+        <p class="eyebrow">UNTIL THE NEXT CUP</p>
+        <h2>Stay for<br>one more <em>sip.</em></h2>
+        <p>Because the best stories are the ones<br>we make time for.</p>
+        <a href="#home" class="text-link">Back to the beginning <span>↑</span></a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-icon">☕</span>
+      <span>KAPI KATHA</span>
+    </a>
+
+    <p>COFFEE, CRAFTED INTO A STORY.</p>
+    <span class="copyright">© 2026 KAPI KATHA. ALL RIGHTS RESERVED.</span>
+  </footer>
+
 </body>
 </html>

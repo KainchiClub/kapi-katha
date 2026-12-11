@@ -1,37 +1,129 @@
+
 (() => {
+  "use strict";
 
-  const films = [
-    ...document.querySelectorAll("[data-scroll-video]")
-  ];
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  // Keep values within a fixed range
-  const clamp = (value, min, max) => {
-    return Math.min(max, Math.max(min, value));
-  };
+  // FOOTER YEAR
+  const year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
-  // Control video frames using page scroll position
-  function updateFilms() {
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("nav");
 
-    const viewportH = window.innerHeight || 1;
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
 
-    films.forEach((section) => {
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+  }
 
-      const video = section.querySelector("[data-scrub]");
+  // VIDEO SCROLL CONTROLLER
+  const scenes = Array.from(
+    document.querySelectorAll("[data-scroll-scene]")
+  );
 
-      if (
-        !video ||
-        !Number.isFinite(video.duration) ||
-        video.duration <= 0
-      ) {
+  const videoItems = scenes.map((scene) => {
+    const video = scene.querySelector("[data-scrub]");
+    const progressBar = scene.querySelector("[data-progress]");
+    const clock = scene.querySelector("[data-clock]");
+    const headings = scene.querySelectorAll(".scene-heading");
+
+    return {
+      scene,
+      video,
+      progressBar,
+      clock,
+      headings,
+      targetTime: 0,
+      displayTime: 0,
+      lastSeekTime: -1,
+      ready: false,
+      duration: 0
+    };
+  });
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) {
+      seconds = 0;
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return (
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(remaining).padStart(2, "0")
+    );
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  // Wait for video metadata before controlling its timeline.
+  videoItems.forEach((item) => {
+    const video = item.video;
+
+    if (!video) return;
+
+    video.pause();
+    video.removeAttribute("autoplay");
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+
+    const markReady = () => {
+      if (!Number.isFinite(video.duration) || video.duration <= 0) {
         return;
       }
 
-      const rect = section.getBoundingClientRect();
+      item.duration = video.duration;
+      item.ready = true;
+      item.targetTime = 0;
+      item.displayTime = 0;
 
-      const travel = Math.max(
-        1,
-        section.offsetHeight - viewportH
-      );
+      try {
+        video.currentTime = 0;
+      } catch (error) {
+        // The browser may not be ready for seeking yet.
+      }
+    };
+
+    video.addEventListener("loadedmetadata", markReady);
+    video.addEventListener("durationchange", markReady);
+
+    if (video.readyState >= 1) {
+      markReady();
+    }
+
+    video.addEventListener("error", () => {
+      console.warn("Could not load video:", video.currentSrc);
+    });
+  });
+
+  // Read scroll position and calculate the required video frame.
+  function updateSceneTargets() {
+    const viewportHeight = window.innerHeight;
+
+    videoItems.forEach((item) => {
+      const rect = item.scene.getBoundingClientRect();
+      const travel = Math.max(1, item.scene.offsetHeight - viewportHeight);
 
       const progress = clamp(
         -rect.top / travel,
@@ -39,170 +131,150 @@
         1
       );
 
-      const targetTime = progress * video.duration;
+      item.targetTime = item.duration * progress;
 
-      // Seek only when there is a meaningful difference
-      if (Math.abs(video.currentTime - targetTime) > 0.035) {
-
-        try {
-          video.currentTime = targetTime;
-        } catch (error) {
-          // Browser may not be ready to seek yet
-        }
-
+      if (item.progressBar) {
+        item.progressBar.style.width =
+          (progress * 100).toFixed(2) + "%";
       }
 
-      // Update progress bar
-      const bar = section.querySelector("[data-progress]");
-
-      if (bar) {
-        bar.style.width = `${progress * 100}%`;
+      if (item.clock) {
+        item.clock.textContent = formatTime(item.targetTime);
       }
 
-      // Update video timer
-      const timer = section.querySelector("[data-time]");
+      // Show the first and second text moments at different points.
+      if (item.headings.length >= 2) {
+        const first = item.headings[0];
+        const second = item.headings[1];
 
-      if (timer) {
-
-        const seconds = Math.floor(targetTime);
-
-        timer.textContent =
-          `00:${String(seconds).padStart(2, "0")}`;
-
+        first.classList.toggle("is-visible", progress < 0.48);
+        second.classList.toggle(
+          "is-visible",
+          progress >= 0.52 && progress < 0.97
+        );
       }
-
-      // Change text according to scroll progress
-      const leftCopy =
-        section.querySelector(".film-copy-left");
-
-      const rightCopy =
-        section.querySelector(".film-copy-right");
-
-      if (leftCopy) {
-
-        leftCopy.style.opacity =
-          progress < 0.48
-            ? String(clamp(progress * 4.5, 0, 1))
-            : "0";
-
-      }
-
-      if (rightCopy) {
-
-        rightCopy.style.opacity =
-          progress > 0.48
-            ? String(clamp((progress - 0.48) * 4.5, 0, 1))
-            : "0";
-
-      }
-
     });
-
   }
 
-  // Avoid running too many updates during scrolling
-  let ticking = false;
+  let scrollScheduled = false;
 
-  function requestUpdate() {
+  function requestScrollUpdate() {
+    if (scrollScheduled) return;
 
-    if (ticking) return;
-
-    ticking = true;
+    scrollScheduled = true;
 
     requestAnimationFrame(() => {
-
-      updateFilms();
-
-      ticking = false;
-
+      updateSceneTargets();
+      scrollScheduled = false;
     });
-
   }
 
-  // Wait until video metadata is available
-  films.forEach((section) => {
-
-    const video = section.querySelector("video");
-
-    if (video) {
-
-      video.addEventListener(
-        "loadedmetadata",
-        requestUpdate
-      );
-
-      video.addEventListener(
-        "loadeddata",
-        requestUpdate
-      );
-
-    }
-
+  window.addEventListener("scroll", requestScrollUpdate, {
+    passive: true
   });
 
-  // Listen for scrolling and screen resizing
-  window.addEventListener(
-    "scroll",
-    requestUpdate,
-    { passive: true }
-  );
+  window.addEventListener("resize", requestScrollUpdate, {
+    passive: true
+  });
 
-  window.addEventListener(
-    "resize",
-    requestUpdate
-  );
+  // Smoothly approach the desired video time.
+  // This avoids assigning currentTime on every scroll event.
+  let animationFrame = null;
 
-  window.addEventListener(
-    "load",
-    requestUpdate
-  );
+  function animateVideos() {
+    let needsAnotherFrame = false;
 
-  requestUpdate();
+    videoItems.forEach((item) => {
+      const video = item.video;
 
-  // Mobile navigation
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".desktop-nav");
+      if (!video || !item.ready || !item.duration) {
+        return;
+      }
 
-  if (toggle && nav) {
+      const difference = item.targetTime - item.displayTime;
 
-    toggle.addEventListener("click", () => {
+      if (Math.abs(difference) > 0.025) {
+        // A smaller factor gives a gentler visual catch-up.
+        const smoothing = reduceMotion ? 0.55 : 0.16;
 
-      const open = nav.classList.toggle("open");
+        item.displayTime += difference * smoothing;
+        needsAnotherFrame = true;
+      } else {
+        item.displayTime = item.targetTime;
+      }
 
-      toggle.setAttribute(
-        "aria-expanded",
-        String(open)
+      const nextTime = clamp(
+        item.displayTime,
+        0,
+        Math.max(0, item.duration - 0.04)
       );
 
-      toggle.setAttribute(
-        "aria-label",
-        open ? "Close navigation" : "Open navigation"
-      );
+      // Limit seek requests. Excessive seeking can overload mobile browsers.
+      if (
+        !video.seeking &&
+        Math.abs(nextTime - item.lastSeekTime) > 0.065
+      ) {
+        try {
+          video.currentTime = nextTime;
+          item.lastSeekTime = nextTime;
+        } catch (error) {
+          // Ignore temporary seek errors and retry on the next frame.
+        }
+      }
 
+      if (Math.abs(item.targetTime - item.displayTime) > 0.025) {
+        needsAnotherFrame = true;
+      }
     });
 
-    nav.querySelectorAll("a").forEach((link) => {
+    if (needsAnotherFrame) {
+      animationFrame = requestAnimationFrame(animateVideos);
+    } else {
+      animationFrame = null;
+    }
+  }
 
-      link.addEventListener("click", () => {
+  function startVideoAnimation() {
+    if (animationFrame !== null) return;
+    animationFrame = requestAnimationFrame(animateVideos);
+  }
 
-        nav.classList.remove("open");
+  function handleScroll() {
+    requestScrollUpdate();
+    startVideoAnimation();
+  }
 
-        toggle.setAttribute(
-          "aria-expanded",
-          "false"
-        );
+  window.addEventListener("scroll", handleScroll, {
+    passive: true
+  });
 
+  // Start once the page has loaded.
+  window.addEventListener("load", () => {
+    updateSceneTargets();
+    startVideoAnimation();
+  });
+
+  // Also initialise immediately.
+  updateSceneTargets();
+  startVideoAnimation();
+
+  // Smooth in-page navigation fallback.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
       });
-
     });
-
-  }
-
-  // Automatic copyright year
-  const year = document.getElementById("year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  });
 
 })();
